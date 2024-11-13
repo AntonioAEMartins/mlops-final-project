@@ -1,3 +1,4 @@
 .ipynb_checkpoints
 .mlops-venv/*
 .DS_Store
+.env
