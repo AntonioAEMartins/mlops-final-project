@@ -1,3 +1,10 @@
-# 24-2-mlops-project-blimos_do_ariel
+# Startup Valuation Prediction
 
-Welcome to this ML project!
+https://www.kaggle.com/datasets/ramjasmaurya/unicorn-startups
+
+Goal: Predict the valuation of a company (in billions of dollars)
+
+Steps:
+1. Data Exploration
+
+- 
