@@ -123,18 +123,34 @@ venv.bak/
 logs/
 *.log
 
-# Data files (optional, uncomment if applicable)
+# Data files (managed by DVC)
+# Uncomment if you have specific data directories
 # data/
 # datasets/
 # *.csv
 # *.json
 # *.xlsx
 
-# Models and checkpoints (optional, uncomment if applicable)
+# Models and checkpoints (managed by DVC)
+# Uncomment if you have specific model directories
 # models/
 # checkpoints/
 # *.h5
 # *.pth
+
+# DVC related
+.dvc/
+.dvc/cache/
+.dvc/tmp/
+*.dvc
+*.dvc.lock
+
+# Ignore DVC files for data and models (if managed by DVC)
+# Typically, actual data files are not tracked by Git but are tracked by DVC
+# Ensure to remove data files from Git tracking if they were previously added
+# Example:
+# data/
+# models/
 
 # Miscellaneous
 *.lock
