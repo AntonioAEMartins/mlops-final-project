@@ -69,29 +69,41 @@ def main():
         
         # Limit the number of unique investors to the top 50, grouping others into 'Other'
         logger.info("Limiting unique investors to top 50.")
-        top_investors = unicorns['Investors'].explode().value_counts().nlargest(50).index
+        top_investors = unicorns['Investors'].explode().value_counts().nlargest(50).index.tolist()
         unicorns['Investors'] = unicorns['Investors'].apply(
             lambda x: [inv if inv in top_investors else 'Other' for inv in x]
         )
+        # Ensure 'Other' is included in the list of investors
+        unique_investors = unicorns['Investors'].explode().unique().tolist()
+        if 'Other' not in unique_investors:
+            unique_investors.append('Other')
         
         # Limit the number of unique industries to the top 20, grouping others into 'Other'
         logger.info("Limiting unique industries to top 20.")
-        top_industries = unicorns['Industry'].explode().value_counts().nlargest(20).index
+        top_industries = unicorns['Industry'].explode().value_counts().nlargest(20).index.tolist()
         unicorns['Industry'] = unicorns['Industry'].apply(
             lambda x: [ind if ind in top_industries else 'Other' for ind in x]
         )
+        # Ensure 'Other' is included in the list of industries
+        unique_industries = unicorns['Industry'].explode().unique().tolist()
+        if 'Other' not in unique_industries:
+            unique_industries.append('Other')
         
         # Limit the 'City' column to the top 50 cities, replacing less frequent ones with 'Other'
         logger.info("Limiting 'City' to top 50 cities.")
-        top_cities = unicorns['City'].value_counts().nlargest(50).index
+        top_cities = unicorns['City'].value_counts().nlargest(50).index.tolist()
         unicorns['City'] = unicorns['City'].apply(lambda x: x if x in top_cities else 'Other')
+        # Ensure 'Other' is included in the list of cities
+        unique_cities = unicorns['City'].unique().tolist()
+        if 'Other' not in unique_cities:
+            unique_cities.append('Other')
         
-        # Initialize encoders
+        # Initialize encoders with all possible categories including 'Other'
         logger.info("Initializing encoders.")
-        mlb_investors = MultiLabelBinarizer()
-        mlb_industry = MultiLabelBinarizer()
+        mlb_investors = MultiLabelBinarizer(classes=sorted(unique_investors))
+        mlb_industry = MultiLabelBinarizer(classes=sorted(unique_industries))
         ohe_country = OneHotEncoder(sparse_output=False, handle_unknown='ignore')
-        ohe_city = OneHotEncoder(sparse_output=False, handle_unknown='ignore')
+        ohe_city = OneHotEncoder(sparse_output=False, handle_unknown='ignore', categories=[sorted(unique_cities)])
         
         # Fit and transform the 'Investors' and 'Industry' columns
         logger.info("Fitting and transforming 'Investors' and 'Industry'.")

@@ -1,6 +1,7 @@
 import pandas as pd
 import json
 import numpy as np
+import os
 from model import load_model, load_encoder
 import logging
 import traceback
@@ -22,6 +23,9 @@ console_handler.setFormatter(formatter)
 # Add the handler to the logger
 if not logger.handlers:
     logger.addHandler(console_handler)
+
+# Define the base path for the models
+BASE_PATH = "/var/task/models/"
 
 def predict(event, context):
     logger.info("Starting prediction function.")
@@ -49,11 +53,11 @@ def predict(event, context):
         
         logger.info("All required keys are present. Loading model and encoders.")
         # Load the model and encoders
-        model = load_model()
-        ohe_country = load_encoder('country_ohe_model.pkl')
-        ohe_city = load_encoder('city_ohe_model.pkl')
-        mlb_investors = load_encoder('investors_mlb_model.pkl')
-        mlb_industry = load_encoder('industry_mlb_model.pkl')
+        model = load_model(os.path.join(BASE_PATH, 'valuation_model.pkl'))
+        ohe_country = load_encoder(os.path.join(BASE_PATH, 'country_ohe_model.pkl'))
+        ohe_city = load_encoder(os.path.join(BASE_PATH, 'city_ohe_model.pkl'))
+        mlb_investors = load_encoder(os.path.join(BASE_PATH, 'investors_mlb_model.pkl'))
+        mlb_industry = load_encoder(os.path.join(BASE_PATH, 'industry_mlb_model.pkl'))
         logger.info("Model and encoders loaded successfully.")
         
         # Convert the request body to a DataFrame
@@ -149,3 +153,6 @@ def predict(event, context):
             "body": json.dumps({"error": "Internal Server Error"}),
             "headers": {"Content-Type": "application/json"}
         }
+
+def lambda_handler(event, context):
+    return predict(event, context)
