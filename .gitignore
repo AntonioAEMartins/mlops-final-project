@@ -133,8 +133,8 @@ data/*
 !*.dvc
 
 # Models and checkpoints
-models/
-*.pkl
+# models/
+# *.pkl
 *.h5
 *.pth
 
