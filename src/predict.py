@@ -130,3 +130,6 @@ def predict(event, context):
             "body": json.dumps({"error": "Internal Server Error"}),
             "headers": {"Content-Type": "application/json"}
         }
+
+def lambda_handler(event, context):
+    return predict(event, context)
