@@ -18,7 +18,7 @@ unicorns['Day Joined'] = unicorns['Date Joined'].dt.day
 unicorns.drop(columns=['Date Joined'], inplace=True)
 
 # Count the number of investors per company as a new column (Investor Count)
-unicorns['Investor Count'] = unicorns['Investors'].apply(lambda x: len(x.split(',')) if pd.notnull(x) else 0)
+# unicorns['Investor Count'] = unicorns['Investors'].apply(lambda x: len(x.split(',')) if pd.notnull(x) else 0)
 
 # Replace '&' in 'Industry' with ',' to unify separators
 unicorns['Industry'] = unicorns['Industry'].str.replace('&', ',')
