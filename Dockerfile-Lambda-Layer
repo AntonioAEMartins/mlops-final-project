@@ -1,0 +1,34 @@
+# Base image compatível com Lambda
+FROM public.ecr.aws/lambda/python:3.12 AS builder
+
+# Definir o diretório de trabalho
+WORKDIR /build/python
+
+# Copiar o arquivo requirements.txt
+COPY requirements.txt .
+
+# Instalar pacotes do sistema necessários
+RUN dnf install -y libstdc++ cmake gcc-c++ && \
+    dnf clean all && \
+    rm -rf /var/cache/dnf
+
+# Instalar dependências no diretório /build/python
+RUN pip install --no-cache-dir -r requirements.txt -t .
+
+# Copiar os arquivos necessários para o Lambda
+WORKDIR /build/python
+COPY src/model.py .
+COPY src/predict.py .
+COPY models/valuation_model.pkl .
+COPY models/city_ohe_model.pkl .
+COPY models/country_ohe_model.pkl .
+COPY models/industry_mlb_model.pkl .
+COPY models/investors_mlb_model.pkl .
+
+# Compactar o conteúdo em um ZIP (necessário para Layers)
+WORKDIR /build
+RUN zip -r layer.zip python
+
+# Usar imagem Alpine para permitir o uso de cp
+FROM alpine:latest
+COPY --from=builder /build/layer.zip /layer.zip

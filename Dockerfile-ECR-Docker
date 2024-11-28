@@ -1,0 +1,18 @@
+FROM public.ecr.aws/lambda/python:3.10
+
+# Definir a variável de ambiente para o diretório raiz da Lambda
+ENV LAMBDA_TASK_ROOT=/var/task
+
+# Copiar o arquivo requirements.txt
+COPY requirements.txt ${LAMBDA_TASK_ROOT}
+
+# Copiar os arquivos necessários do subdiretório src para o LAMBDA_TASK_ROOT
+COPY src/predict-v2.py ${LAMBDA_TASK_ROOT}/lambda_function.py
+COPY src/model.py ${LAMBDA_TASK_ROOT}/
+COPY models/ ${LAMBDA_TASK_ROOT}/models/
+
+# Instalar as dependências especificadas no requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Definir o CMD para apontar para o handler correto
+CMD [ "lambda_function.lambda_handler" ]
