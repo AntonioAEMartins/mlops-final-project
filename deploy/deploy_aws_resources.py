@@ -1,7 +1,7 @@
 import boto3
 import os
 import subprocess
-from botocore.exceptions import ClientError
+from botocore.exceptions import ClientError, WaiterError
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -130,6 +130,7 @@ def create_lambda_function(function_name, image_uri, lambda_role_arn):
 
     print(f"Function ARN: {response['FunctionArn']}")
     return response['FunctionArn']
+
 def create_api_gateway(function_name):
     """
     Cria ou atualiza um API Gateway que invoca a função Lambda.
