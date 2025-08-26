@@ -1,5 +1,5 @@
-# Startup Valuation Prediction
-## Insper 2024.2 - Antônio Martins & Pedro Portella
+# MLOps Final Project - Startup Valuation Prediction
+## Antônio Martins & Pedro Portella
 
 ## Introduction
 
@@ -167,8 +167,8 @@ To reproduce and run the project:
 1. **Clone the Repository**:
 
    ```bash
-   git clone https://github.com/insper-classroom/24-2-mlops-project-blimos_do_ariel.git
-   cd 24-2-mlops-project-blimos_do_ariel
+   git clone https://github.com/AntonioAEMartins/mlops-final-project.git
+   cd mlops-final-project
    ```
 
 2. **Set Up the Environment**:
